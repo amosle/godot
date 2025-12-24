@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxnmaanesvtax"]
+
+[ext_resource type="PackedScene" uid="uid://bqfman1e1s86l" path="res://maze.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://clcpueeosd77g" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bpeiojx3exdjo" path="res://rigid_body_2d.tscn" id="2_h2yge"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_h2yge")
+
+[node name="Maze" parent="." instance=ExtResource("1_0xm2m")]
+
+[node name="RigidBody2D" parent="." instance=ExtResource("2_h2yge")]
+position = Vector2(594, 237)
+
+[connection signal="body_exited" from="Maze" to="." method="_on_maze_body_exited"]

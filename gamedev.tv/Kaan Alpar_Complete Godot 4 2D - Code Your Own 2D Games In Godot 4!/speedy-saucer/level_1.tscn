@@ -1,0 +1,72 @@
+[gd_scene load_steps=7 format=3 uid="uid://dw87wj1ihu5ot"]
+
+[ext_resource type="Texture2D" uid="uid://c3ae4mrnsi3op" path="res://purple.png" id="1_tsaa3"]
+[ext_resource type="Script" uid="uid://bes4j6btei6fd" path="res://level_1.gd" id="1_v0no2"]
+[ext_resource type="PackedScene" uid="uid://cnrqlum6gdbqi" path="res://player.tscn" id="2_bccm4"]
+[ext_resource type="PackedScene" uid="uid://ch4aksvl52ggr" path="res://maze.tscn" id="4_8t4jm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3a6b7"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_i6l65"]
+font_size = 24
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_v0no2")
+
+[node name="Graphics" type="Node" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Graphics"]
+layer = -10
+
+[node name="Background" type="TextureRect" parent="Graphics/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tsaa3")
+stretch_mode = 1
+
+[node name="StartLabel" type="Label" parent="Graphics"]
+z_index = -25
+offset_left = 497.0
+offset_top = 193.0
+offset_right = 592.0
+offset_bottom = 241.0
+text = "START"
+label_settings = SubResource("LabelSettings_3a6b7")
+
+[node name="EndLabel" type="Label" parent="Graphics"]
+z_index = -25
+offset_left = 834.0
+offset_top = -27.0
+offset_right = 929.0
+offset_bottom = 21.0
+text = "END"
+label_settings = SubResource("LabelSettings_3a6b7")
+
+[node name="Tutorial" type="Label" parent="Graphics"]
+z_index = -25
+offset_left = 8.0
+offset_top = 174.0
+offset_right = 408.0
+offset_bottom = 359.0
+text = "Rules:
+- Use arrow keys or WASD to move
+- Go from start to the end
+- You will go back to start if you go
+  outside of the maze!
+"
+label_settings = SubResource("LabelSettings_i6l65")
+
+[node name="Player" parent="." instance=ExtResource("2_bccm4")]
+position = Vector2(544, 271)
+
+[node name="Maze" parent="." instance=ExtResource("4_8t4jm")]
+modulate = Color(1, 0.647167, 0.27, 1)
+z_index = -50
+position = Vector2(524, 500)
+monitorable = false
+
+[connection signal="body_exited" from="Maze" to="." method="_on_maze_body_exited"]

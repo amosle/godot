@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://m1q1dqx1wlq7"]
+
+[ext_resource type="Texture2D" uid="uid://hl4ttmhj6ftc" path="res://Ninja Adventure - Asset Pack/Items/Treasure/BigTreasureChest.png" id="1_3i6y2"]
+[ext_resource type="Script" uid="uid://dynug2qs0li36" path="res://Scenes/TreasureChest/treasure_chest.gd" id="1_qlwgg"]
+[ext_resource type="Texture2D" uid="uid://cix4h858aoxtt" path="res://Ninja Adventure - Asset Pack/Items/Scroll/ScrollEmpty.png" id="3_o0euv"]
+[ext_resource type="AudioStream" uid="uid://dv2kxie18uqgw" path="res://Ninja Adventure - Asset Pack/Sounds/Game/Success3.wav" id="4_7sd4t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cm7q5"]
+atlas = ExtResource("1_3i6y2")
+region = Rect2(0, 0, 16, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pv7c1"]
+atlas = ExtResource("1_3i6y2")
+region = Rect2(16, 0, 16, 14)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b2v40"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cm7q5")
+}],
+"loop": true,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pv7c1")
+}],
+"loop": true,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7gx2"]
+size = Vector2(16, 14)
+
+[node name="TreasureChest" type="StaticBody2D" groups=["interactable"]]
+script = ExtResource("1_qlwgg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_b2v40")
+animation = &"closed"
+autoplay = "closed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_d7gx2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -13)
+texture = ExtResource("3_o0euv")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_7sd4t")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

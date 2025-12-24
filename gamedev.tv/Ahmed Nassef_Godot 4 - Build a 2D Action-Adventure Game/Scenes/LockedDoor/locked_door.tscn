@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://cckrf5uoo3pq4"]
+
+[ext_resource type="Texture2D" uid="uid://bpe703ct8m53w" path="res://Ninja Adventure - Asset Pack/Backgrounds/Tilesets/TilesetReliefDetail.png" id="1_tdlmy"]
+[ext_resource type="Script" uid="uid://de3eu3yp5rqqo" path="res://Scenes/LockedDoor/locked_door.gd" id="1_tmmvy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8dg50"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fimft"]
+atlas = ExtResource("1_tdlmy")
+region = Rect2(32, 0, 16, 15)
+
+[node name="LockedDoor" type="StaticBody2D"]
+script = ExtResource("1_tmmvy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8dg50")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_fimft")

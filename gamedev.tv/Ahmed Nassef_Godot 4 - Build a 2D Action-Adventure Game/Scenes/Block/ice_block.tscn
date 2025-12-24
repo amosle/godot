@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://bp27xjhgembhm"]
+
+[ext_resource type="Texture2D" uid="uid://dw7u1yy4yi4gd" path="res://Ninja Adventure - Asset Pack/Backgrounds/Tilesets/TilesetDungeon.png" id="1_jr2va"]
+[ext_resource type="PackedScene" uid="uid://c4wdbviyy7wqn" path="res://Scenes/Block/block.tscn" id="1_nlkpy"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mqfli"]
+bounce = 0.05
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gs118"]
+atlas = ExtResource("1_jr2va")
+region = Rect2(0, 32, 16, 16)
+
+[node name="IceBlock" instance=ExtResource("1_nlkpy")]
+physics_material_override = SubResource("PhysicsMaterial_mqfli")
+linear_damp = 0.2
+
+[node name="Sprite2D" parent="." index="1"]
+texture = SubResource("AtlasTexture_gs118")

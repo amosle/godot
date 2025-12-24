@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3 uid="uid://cfca7c8xi6s8q"]
+
+[ext_resource type="Shader" uid="uid://cs15e2hgd2lan" path="res://assets/sliding_background.gdshader" id="1_1cblk"]
+[ext_resource type="Texture2D" uid="uid://bnly1gkbxw6b5" path="res://assets/bubble_pattern.png" id="2_rjqnu"]
+[ext_resource type="Texture2D" uid="uid://copkt78vgp37i" path="res://assets/sophia.png" id="3_5dtme"]
+[ext_resource type="Texture2D" uid="uid://d000xjtr4iqtk" path="res://assets/emotion_regular.png" id="4_rjqnu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6cfwb"]
+shader = ExtResource("1_1cblk")
+shader_parameter/pattern_sampler = ExtResource("2_rjqnu")
+shader_parameter/bg_color = Color(0.615686, 0.615686, 0, 1)
+shader_parameter/pattern_color = Color(0.862745, 0.803922, 0.678431, 1)
+shader_parameter/pattern_size = 120.0
+
+[node name="Dialogue" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_6cfwb")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Body" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.475
+anchor_bottom = 0.944
+offset_left = -388.0
+offset_top = 351.0
+offset_right = 204.0
+offset_bottom = 68.6799
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_5dtme")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_group_ = true
+
+[node name="Expression" type="TextureRect" parent="Body"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = 4.0
+offset_right = -16.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_rjqnu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.545
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.6
+offset_top = 607.0
+offset_right = -18.0
+offset_bottom = -514.0
+grow_horizontal = 2
+text = "Hello World"
+
+[node name="NextButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -113.0
+offset_top = -79.0
+offset_right = -9.0
+offset_bottom = -11.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "NEXT"
